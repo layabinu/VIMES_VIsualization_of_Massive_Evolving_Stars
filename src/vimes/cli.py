@@ -79,9 +79,7 @@ def animate():
     args = parse_animation_arguments()
 
     if not args.frames.exists():
-        raise FileNotFoundError(
-            f"{args.frames} not found. Run compas_preprocess.py first."
-        )
+        raise FileNotFoundError(f"{args.frames} not found. Run compas_preprocess.py first.")
 
     print(f"scaling {args.scaling}, images {args.images}")
     animator = PygameAnimator(

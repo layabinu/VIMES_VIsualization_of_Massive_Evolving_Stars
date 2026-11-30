@@ -71,10 +71,7 @@ def detect_phases_indices(stellar_type_1, stellar_type_2):
     phases = []
     start = 0
     for i in range(1, n):
-        if (
-            stellar_type_1[i] != stellar_type_1[i - 1]
-            or stellar_type_2[i] != stellar_type_2[i - 1]
-        ):
+        if stellar_type_1[i] != stellar_type_1[i - 1] or stellar_type_2[i] != stellar_type_2[i - 1]:
             phases.append((start, i - 1))
             start = i
     phases.append((start, n - 1))
@@ -114,9 +111,7 @@ def detect_large_jump(
 
 def make_event_string(idx, data, type_map):
     if idx == 0:
-        return (
-            f"Zero-age main-sequence, Z = {float(data['Metallicity@ZAMS(1)'][0]):.4f}"
-        )
+        return f"Zero-age main-sequence, Z = {float(data['Metallicity@ZAMS(1)'][0]):.4f}"
     t1 = type_map(data["Stellar_Type(1)"][idx])
     t2 = type_map(data["Stellar_Type(2)"][idx])
     return f"Phase: {t1} + {t2}"
@@ -198,8 +193,7 @@ def preprocess_to_frames(hdf5_path, out_path):
             data_idx = round(start + (end - start) * (i / max(1, len(enhanced) - 1)))
 
             is_ce_event = (
-                data_idx < len(data["MassTransferTimescale"])
-                and int(data["MassTransferTimescale"][data_idx]) == 3
+                data_idx < len(data["MassTransferTimescale"]) and int(data["MassTransferTimescale"][data_idx]) == 3
             )
 
             if is_ce_event:

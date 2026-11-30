@@ -373,10 +373,7 @@ class PygameAnimator:
             # should prob adjust size at some point
             if self.supernova_img:
                 # star 1
-                if (
-                    self.bh_birth_frame1 is not None
-                    and self.bh_birth_frame1 <= frame_idx < self.bh_birth_frame1 + 50
-                ):
+                if self.bh_birth_frame1 is not None and self.bh_birth_frame1 <= frame_idx < self.bh_birth_frame1 + 50:
                     sn_w, sn_h = self.supernova_img.get_size()
                     scale_factor = max(
                         int(self.scaled_radius(f["Radius(1)"]) * 2 / sn_h), 1
@@ -397,10 +394,7 @@ class PygameAnimator:
                         ),
                     )
                 # star 2
-                if (
-                    self.bh_birth_frame2 is not None
-                    and self.bh_birth_frame2 <= frame_idx < self.bh_birth_frame2 + 50
-                ):
+                if self.bh_birth_frame2 is not None and self.bh_birth_frame2 <= frame_idx < self.bh_birth_frame2 + 50:
                     sn_w, sn_h = self.supernova_img.get_size()
                     scale_factor = max(
                         int(self.scaled_radius(f["Radius(2)"]) * 2 / sn_h), 1
@@ -432,9 +426,7 @@ class PygameAnimator:
                 txt2_surf, (sx2 + r2w // 2 + 5, sy2 - txt2_surf.get_height() // 2)
             )
 
-            t_max = max(
-                f_["Time"] for f_ in self.frames
-            )  # maximum simulation time in Myr
+            t_max = max(f_["Time"] for f_ in self.frames)  # maximum simulation time in Myr
 
             # determine rounding and tick interval
             if t_max <= 10:
@@ -507,9 +499,7 @@ class PygameAnimator:
             self.screen.blit(
                 label_surf,
                 (
-                    timeline_x_start
-                    + timeline_length_px // 2
-                    - label_surf.get_width() // 2,
+                    timeline_x_start + timeline_length_px // 2 - label_surf.get_width() // 2,
                     timeline_y + 10,
                 ),
             )  # 10 px below timeline
@@ -618,9 +608,7 @@ class PygameAnimator:
             else:
                 scale_bar_length_rsun = 1000.0
                 tick_interval_rsun = 100
-                scale_bar_ticks = list(
-                    range(0, int(scale_bar_length_rsun) + 1, tick_interval_rsun)
-                )
+                scale_bar_ticks = list(range(0, int(scale_bar_length_rsun) + 1, tick_interval_rsun))
                 major_ticks = scale_bar_ticks[::2]
 
                 bar_width_px = 280
