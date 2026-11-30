@@ -101,7 +101,9 @@ class PygameAnimator:
         if self.mt_img_path.exists():
             pil = Image.open(self.mt_img_path).convert("RGBA")
             self.mt_img = pygame.image.fromstring(
-                pil.tobytes(), pil.size, pil.mode
+                pil.tobytes(),
+                pil.size,
+                pil.mode,
             ).convert_alpha()
         if self.ce_path.exists():
             pil = Image.open(self.ce_path).convert("RGBA")
@@ -114,21 +116,27 @@ class PygameAnimator:
             pil = Image.open(self.background_path).convert("RGBA")
             pil = pil.resize(SCREEN_SIZE, Image.Resampling.LANCZOS)
             self.bg_surf = pygame.image.fromstring(
-                pil.tobytes(), pil.size, pil.mode
+                pil.tobytes(),
+                pil.size,
+                pil.mode,
             ).convert_alpha()
         self.stellar_list_img_path = self.image_dir / "Stellar_Type_List.png"
         self.stellar_list_img = None
         if self.stellar_list_img_path.exists():
             pil = Image.open(self.stellar_list_img_path).convert("RGBA")
             self.stellar_list_img = pygame.image.fromstring(
-                pil.tobytes(), pil.size, pil.mode
+                pil.tobytes(),
+                pil.size,
+                pil.mode,
             ).convert_alpha()
         self.supernova_img_path = self.image_dir / "supernova.png"
         self.supernova_img = None
         if self.supernova_img_path.exists():
             pil = Image.open(self.supernova_img_path).convert("RGBA")
             self.supernova_img = pygame.image.fromstring(
-                pil.tobytes(), pil.size, pil.mode
+                pil.tobytes(),
+                pil.size,
+                pil.mode,
             ).convert_alpha()
 
         self.bh_birth_frame1 = None  # first frame where star1 becomes BH
@@ -197,7 +205,9 @@ class PygameAnimator:
             BASE_PX = 512
             pil_base = pil.resize((BASE_PX, BASE_PX), Image.Resampling.LANCZOS)
             base_surf = pygame.image.fromstring(
-                pil_base.tobytes(), pil_base.size, pil_base.mode
+                pil_base.tobytes(),
+                pil_base.size,
+                pil_base.mode,
             ).convert_alpha()
             self.init_img_cache[stype_name] = base_surf  # now a Surface, not PIL
 
@@ -352,7 +362,8 @@ class PygameAnimator:
                 stream_height = min(stream_height, stream_max_width)
 
                 mt_scaled = pygame.transform.smoothscale(
-                    self.mt_img, (stream_length, stream_height)
+                    self.mt_img,
+                    (stream_length, stream_height),
                 )
 
                 mt_rotated = pygame.transform.rotate(mt_scaled, -angle)
@@ -376,7 +387,8 @@ class PygameAnimator:
                 if self.bh_birth_frame1 is not None and self.bh_birth_frame1 <= frame_idx < self.bh_birth_frame1 + 50:
                     sn_w, sn_h = self.supernova_img.get_size()
                     scale_factor = max(
-                        int(self.scaled_radius(f["Radius(1)"]) * 2 / sn_h), 1
+                        int(self.scaled_radius(f["Radius(1)"]) * 2 / sn_h),
+                        1,
                     )
                     # apply 50% size
                     sn_scaled = pygame.transform.smoothscale(
@@ -397,7 +409,8 @@ class PygameAnimator:
                 if self.bh_birth_frame2 is not None and self.bh_birth_frame2 <= frame_idx < self.bh_birth_frame2 + 50:
                     sn_w, sn_h = self.supernova_img.get_size()
                     scale_factor = max(
-                        int(self.scaled_radius(f["Radius(2)"]) * 2 / sn_h), 1
+                        int(self.scaled_radius(f["Radius(2)"]) * 2 / sn_h),
+                        1,
                     )
                     # apply 50% size
                     sn_scaled = pygame.transform.smoothscale(
@@ -420,10 +433,12 @@ class PygameAnimator:
             txt2_surf = self.bold_font.render("M2", True, txt_color)
 
             self.screen.blit(
-                txt1_surf, (sx1 + r1w // 2 + 5, sy1 - txt1_surf.get_height() // 2)
+                txt1_surf,
+                (sx1 + r1w // 2 + 5, sy1 - txt1_surf.get_height() // 2),
             )
             self.screen.blit(
-                txt2_surf, (sx2 + r2w // 2 + 5, sy2 - txt2_surf.get_height() // 2)
+                txt2_surf,
+                (sx2 + r2w // 2 + 5, sy2 - txt2_surf.get_height() // 2),
             )
 
             t_max = max(f_["Time"] for f_ in self.frames)  # maximum simulation time in Myr
@@ -472,7 +487,8 @@ class PygameAnimator:
                 # label
                 label_surf = self.font.render(f"{int(t)}", True, (255, 255, 255))
                 self.screen.blit(
-                    label_surf, (x - label_surf.get_width() // 2, timeline_y - 25)
+                    label_surf,
+                    (x - label_surf.get_width() // 2, timeline_y - 25),
                 )
 
             # minor ticks
@@ -536,7 +552,8 @@ class PygameAnimator:
                 orig_w, orig_h = self.stellar_list_img.get_size()
                 new_w, new_h = orig_w // 2, orig_h // 2
                 img_scaled = pygame.transform.smoothscale(
-                    self.stellar_list_img, (new_w, new_h)
+                    self.stellar_list_img,
+                    (new_w, new_h),
                 )
 
                 img_x = 30
@@ -566,7 +583,9 @@ class PygameAnimator:
                 x_start = SCREEN_SIZE[0] // 2 - scale_px // 2
                 y_start = SCREEN_SIZE[1] - margin
                 label_surf = self.font.render(
-                    "Distance Scaling in Solar Radii", True, (255, 255, 255)
+                    "Distance Scaling in Solar Radii",
+                    True,
+                    (255, 255, 255),
                 )
                 self.screen.blit(
                     label_surf,
@@ -616,7 +635,9 @@ class PygameAnimator:
                 y_start = SCREEN_SIZE[1] - 40
 
                 label_surf = self.font.render(
-                    "Distance Scaling in Solar Radii", True, (255, 255, 255)
+                    "Distance Scaling in Solar Radii",
+                    True,
+                    (255, 255, 255),
                 )
                 self.screen.blit(
                     label_surf,
@@ -659,7 +680,9 @@ class PygameAnimator:
             if self.video_writer:
                 raw = pygame.image.tobytes(self.screen, "RGB")
                 frame = np.frombuffer(raw, dtype=np.uint8).reshape(
-                    self.screen.get_height(), self.screen.get_width(), 3
+                    self.screen.get_height(),
+                    self.screen.get_width(),
+                    3,
                 )
                 self.video_writer.append_data(frame)
             if not self.no_display:

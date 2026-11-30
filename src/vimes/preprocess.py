@@ -100,7 +100,10 @@ def interp(data, idx):
 
 
 def detect_large_jump(
-    v1, v2, threshold_ratio=JUMP_THRESHOLD_RATIO, threshold_abs=JUMP_THRESHOLD_ABS
+    v1,
+    v2,
+    threshold_ratio=JUMP_THRESHOLD_RATIO,
+    threshold_abs=JUMP_THRESHOLD_ABS,
 ):
     if v1 <= 0 or v2 <= 0:
         return False
