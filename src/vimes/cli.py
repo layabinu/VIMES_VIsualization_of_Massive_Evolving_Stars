@@ -55,11 +55,16 @@ def parse_animation_arguments():
     )
 
     parser.add_argument(
-        "--save-mp4", type=str, default=None, help="Save animation to MP4 file"
+        "--save-mp4",
+        type=str,
+        default=None,
+        help="Save animation to MP4 file",
     )
 
     parser.add_argument(
-        "--no-display", action="store_true", help="Run headless (do not open a window)"
+        "--no-display",
+        action="store_true",
+        help="Run headless (do not open a window)",
     )
 
     return parser.parse_args()
@@ -79,9 +84,7 @@ def animate():
     args = parse_animation_arguments()
 
     if not args.frames.exists():
-        raise FileNotFoundError(
-            f"{args.frames} not found. Run compas_preprocess.py first."
-        )
+        raise FileNotFoundError(f"{args.frames} not found. Run compas_preprocess.py first.")
 
     print(f"scaling {args.scaling}, images {args.images}")
     animator = PygameAnimator(

@@ -1,3 +1,5 @@
+line-length = 120
+
 [lint]
 extend-select = [
     # pycodestyle

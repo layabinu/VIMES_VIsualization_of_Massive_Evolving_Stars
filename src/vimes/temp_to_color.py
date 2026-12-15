@@ -82,7 +82,9 @@ def temperature_to_rgb(T_K):
 # Main augmentation
 # ------------------------------
 def add_temperatures_and_rgb(
-    hdf5_file=HDF5_PATH, frames_file=FRAMES_NPZ, output_frames_file=OUTPUT_NPZ
+    hdf5_file=HDF5_PATH,
+    frames_file=FRAMES_NPZ,
+    output_frames_file=OUTPUT_NPZ,
 ):
     print("Loading frames...")
     frames = np.load(frames_file, allow_pickle=True)["frames"].tolist()
